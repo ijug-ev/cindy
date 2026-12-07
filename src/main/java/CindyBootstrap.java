@@ -274,6 +274,8 @@ public final class CindyBootstrap {
 											LOGGER.finer("Posted event (Link only)");
 										} else
 											LOGGER.warning(() -> "Ignoring event, as even the shortest feasible variant would still be too long: '%s'".formatted(event.uid()));
+											LOGGER.info(() -> "Event '%s' is not a duplicate: version '%s' is after lastRun '%s' of source '%s'.".formatted(
+													event.uid(), Instant.from(event.version()), lastRun, calendarSource.uri()));
 									} catch (final BigBoneRequestException e) {
 										e.printStackTrace();
 									}
